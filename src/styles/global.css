@@ -1,0 +1,282 @@
+
+/* =====================================
+   RYAN KHAN — GLOBAL STYLES
+===================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@import "./variables.css";
+
+/* =====================================
+   CSS RESET
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+
+  background: var(--color-black);
+  color: var(--color-white);
+
+  font-family: var(--font-primary);
+
+  font-size: var(--text-base);
+  line-height: 1.6;
+
+  overflow-x: hidden;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =====================================
+   SELECTION
+===================================== */
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-black);
+}
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--color-gold),
+    var(--color-orange)
+  );
+
+  border-radius: var(--radius-full);
+}
+
+/* =====================================
+   DEFAULT ELEMENTS
+===================================== */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 5px;
+}
+
+/* =====================================
+   COMMON UTILITIES
+===================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+
+  margin-inline: auto;
+  padding-inline: 5%;
+}
+
+.section {
+  position: relative;
+  width: 100%;
+  padding-block: var(--section-padding);
+  overflow: hidden;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+}
+
+.gold-text {
+  color: var(--color-gold);
+}
+
+.gold-gradient-text {
+  background: var(--gradient-gold);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.muted-text {
+  color: var(--color-gray);
+}
+
+/* =====================================
+   RESPONSIVE FOUNDATION
+===================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 75px;
+    --text-4xl: 2.2rem;
+    --text-5xl: 2.8rem;
+  }
+
+  .container {
+    padding-inline: 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --section-padding: 65px;
+    --text-3xl: 1.7rem;
+    --text-4xl: 2rem;
+    --text-5xl: 2.4rem;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =====================================
+   TEMPORARY FOUNDATION PREVIEW
+===================================== */
+
+.foundation-screen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--gradient-dark);
+  text-align: center;
+  padding: 25px;
+}
+
+.foundation-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: var(--gradient-glow);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.foundation-content {
+  position: relative;
+  z-index: 1;
+}
+
+.foundation-label {
+  display: inline-block;
+  color: var(--color-gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  margin-bottom: 22px;
+}
+
+.foundation-content h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -5px;
+  line-height: 1;
+}
+
+.foundation-content h1 span {
+  background: var(--gradient-gold);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.foundation-content p {
+  margin-top: 25px;
+  color: var(--color-gray);
+  font-size: clamp(10px, 2vw, 15px);
+  letter-spacing: 3px;
+  font-weight: 500;
+}
+
+.foundation-line {
+  width: 75px;
+  height: 4px;
+  background: var(--gradient-gold);
+  border-radius: 10px;
+  margin: 35px auto;
+}
+
+.foundation-footer {
+  color: var(--color-muted);
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+@media (max-width: 480px) {
+  .foundation-content h1 {
+    letter-spacing: -2px;
+  }
+
+  .foundation-content p {
+    letter-spacing: 1.5px;
+  }
+}
+

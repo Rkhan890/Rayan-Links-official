@@ -1,0 +1,730 @@
+
+/* =========================================
+   RAYAN KHAN — CREATOR STATS
+   PREMIUM BLACK × INSTAGRAM GRADIENT
+   MATCHING X STATS DIMENSIONS
+   MOBILE FIRST
+========================================= */
+
+.creator-section {
+  position: relative;
+  width: 100%;
+  padding: 10px 0 65px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #090909;
+}
+
+.creator-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* =========================================
+   SECTION LABEL
+========================================= */
+
+.creator-section-label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto 22px;
+
+  color: #99938a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.creator-section-label > div {
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,.12);
+}
+
+/* =========================================
+   MAIN CREATOR CARD
+========================================= */
+
+.creator-card {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 850px;
+  min-height: 250px;
+  margin: 0 auto;
+  padding: 35px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1e161d 0%,
+      #111112 55%,
+      #17130f 100%
+    );
+
+  border: 1px solid rgba(213,170,88,.22);
+  border-radius: 20px;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+/* INSTAGRAM GLOW */
+
+.creator-card-glow {
+  position: absolute;
+  z-index: -1;
+  top: -160px;
+  right: -100px;
+
+  width: 350px;
+  height: 280px;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(214,41,118,.13),
+    rgba(150,47,191,.06) 48%,
+    transparent 72%
+  );
+
+  filter: blur(25px);
+  pointer-events: none;
+}
+
+/* =========================================
+   PROFILE HEADER
+========================================= */
+
+.creator-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.creator-profile {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  min-width: 0;
+}
+
+/* INSTAGRAM AVATAR */
+
+.creator-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+
+  width: 78px;
+  height: 78px;
+  flex: 0 0 78px;
+
+  padding: 3px;
+  box-sizing: border-box;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #feda75 0%,
+    #fa7e1e 23%,
+    #d62976 53%,
+    #962fbf 77%,
+    #4f5bd5 100%
+  );
+
+  box-shadow: 0 0 22px rgba(214,41,118,.17);
+}
+
+.creator-avatar-inner {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  border: 3px solid #171416;
+  border-radius: 50%;
+
+  background: #111;
+  color: #e9c47c;
+
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+/* PROFILE IDENTITY */
+
+.creator-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.creator-name {
+  color: #f5f0e9;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.creator-handle {
+  color: #e28bb5;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+.creator-role {
+  margin-top: 3px;
+  color: #898078;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+/* =========================================
+   INSTAGRAM PROFILE BUTTON
+========================================= */
+
+.creator-instagram-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: 47px;
+  height: 47px;
+  flex: 0 0 47px;
+
+  color: #f1b1d1;
+  background: rgba(214,41,118,.09);
+
+  border: 1px solid rgba(214,41,118,.3);
+  border-radius: 13px;
+
+  font-size: 21px;
+  text-decoration: none;
+
+  transition:
+    transform .3s ease,
+    background .3s ease,
+    border-color .3s ease;
+}
+
+.creator-instagram-link:hover {
+  transform: translateY(-3px);
+  background: rgba(214,41,118,.17);
+  border-color: rgba(214,41,118,.6);
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.creator-divider {
+  width: 100%;
+  height: 1px;
+  margin: 30px 0;
+
+  background: linear-gradient(
+    to right,
+    rgba(214,41,118,.35),
+    rgba(213,170,88,.22),
+    rgba(255,255,255,.04)
+  );
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.creator-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.creator-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.creator-stat-value {
+  color: #f0c3da;
+  font-family: var(--font-display, Arial, sans-serif);
+  font-size: clamp(27px, 4vw, 39px);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.creator-stat-label {
+  color: #a49a99;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   CARD BOTTOM
+========================================= */
+
+.creator-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-top: 32px;
+  padding-top: 19px;
+
+  border-top: 1px solid rgba(255,255,255,.09);
+
+  color: #9a9087;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.creator-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #b9a58e;
+}
+
+.creator-status > span {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+
+  border-radius: 50%;
+  background: #d5aa58;
+
+  box-shadow: 0 0 10px rgba(213,170,88,.5);
+}
+
+/* =========================================
+   TABLET — SAME AS X STATS
+========================================= */
+
+@media (max-width: 768px) {
+  .creator-section {
+    padding: 10px 0 55px;
+  }
+
+  .creator-container {
+    padding: 0 24px;
+  }
+
+  .creator-card {
+    min-height: 230px;
+    padding: 29px;
+  }
+
+  .creator-avatar {
+    width: 70px;
+    height: 70px;
+    flex-basis: 70px;
+  }
+
+  .creator-stat-value {
+    font-size: 32px;
+  }
+}
+
+/* =========================================
+   MOBILE — SAME AS X STATS
+========================================= */
+
+@media (max-width: 600px) {
+  .creator-section {
+    padding: 8px 0 45px;
+  }
+
+  .creator-container {
+    padding: 0 20px;
+  }
+
+  .creator-section-label {
+    gap: 11px;
+    margin-bottom: 20px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .creator-card {
+    min-height: 215px;
+    padding: 22px 19px;
+    border-radius: 17px;
+  }
+
+  .creator-card-glow {
+    top: -120px;
+    right: -110px;
+    width: 260px;
+    height: 220px;
+  }
+
+  .creator-profile {
+    gap: 13px;
+  }
+
+  .creator-avatar {
+    width: 61px;
+    height: 61px;
+    flex-basis: 61px;
+    padding: 2.5px;
+  }
+
+  .creator-avatar-inner {
+    font-size: 21px;
+  }
+
+  .creator-name {
+    font-size: 13px;
+    letter-spacing: .7px;
+  }
+
+  .creator-handle {
+    font-size: 10px;
+  }
+
+  .creator-role {
+    font-size: 7px;
+    letter-spacing: 1.1px;
+  }
+
+  .creator-instagram-link {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+    gap: 0;
+    font-size: 19px;
+    border-radius: 11px;
+  }
+
+  .creator-instagram-link svg:last-child {
+    display: none;
+  }
+
+  .creator-divider {
+    margin: 23px 0;
+  }
+
+  .creator-stats {
+    gap: 9px;
+  }
+
+  .creator-stat {
+    gap: 7px;
+  }
+
+  .creator-stat-value {
+    font-size: clamp(22px, 6vw, 30px);
+    letter-spacing: -1px;
+  }
+
+  .creator-stat-label {
+    font-size: 7px;
+    letter-spacing: .55px;
+  }
+
+  .creator-card-bottom {
+    margin-top: 25px;
+    padding-top: 16px;
+    font-size: 7px;
+    letter-spacing: .7px;
+  }
+
+  .creator-status {
+    gap: 6px;
+    font-size: 7px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES — SAME AS X STATS
+========================================= */
+
+@media (max-width: 390px) {
+  .creator-container {
+    padding: 0 16px;
+  }
+
+  .creator-card {
+    min-height: 205px;
+    padding: 19px 15px;
+  }
+
+  .creator-profile {
+    gap: 10px;
+  }
+
+  .creator-avatar {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+
+  .creator-avatar-inner {
+    font-size: 18px;
+  }
+
+  .creator-name {
+    font-size: 12px;
+  }
+
+  .creator-handle {
+    font-size: 9px;
+  }
+
+  .creator-role {
+    font-size: 6px;
+    letter-spacing: .8px;
+  }
+
+  .creator-instagram-link {
+    width: 35px;
+    height: 35px;
+    flex-basis: 35px;
+  }
+
+  .creator-stat-value {
+    font-size: 22px;
+  }
+
+  .creator-stat-label {
+    font-size: 6px;
+    letter-spacing: .3px;
+  }
+
+  .creator-card-bottom {
+    font-size: 6px;
+    letter-spacing: .4px;
+  }
+
+  .creator-status {
+    font-size: 6px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-instagram-link {
+    transition: none;
+  }
+}
+
+/* =========================================
+   INSTAGRAM — PREMIUM GRADIENT ENHANCEMENT
+========================================= */
+
+.creator-card {
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(214, 41, 118, 0.14),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 0% 100%,
+      rgba(150, 47, 191, 0.09),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #1c131a 0%,
+      #121013 52%,
+      #17111a 100%
+    );
+
+  border-color: rgba(214, 41, 118, 0.3);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.38),
+    0 0 35px rgba(214, 41, 118, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+/* INSTAGRAM GLOW */
+
+.creator-card-glow {
+  background: radial-gradient(
+    ellipse,
+    rgba(214, 41, 118, 0.25),
+    rgba(150, 47, 191, 0.11) 45%,
+    rgba(250, 126, 30, 0.045) 62%,
+    transparent 75%
+  );
+
+  filter: blur(30px);
+}
+
+/* PROFILE AVATAR */
+
+.creator-avatar {
+  background: linear-gradient(
+    135deg,
+    #feda75 0%,
+    #fa7e1e 22%,
+    #d62976 52%,
+    #962fbf 76%,
+    #4f5bd5 100%
+  );
+
+  box-shadow:
+    0 0 0 3px rgba(214, 41, 118, 0.07),
+    0 0 25px rgba(214, 41, 118, 0.2);
+}
+
+/* PROFILE DETAILS */
+
+.creator-name {
+  color: #fff5fb;
+}
+
+.creator-handle {
+  color: #f08cbd;
+}
+
+.creator-role {
+  color: #b18aab;
+}
+
+/* INSTAGRAM PROFILE BUTTON */
+
+.creator-instagram-link {
+  color: #f5a5cf;
+  background: rgba(214, 41, 118, 0.12);
+  border-color: rgba(214, 41, 118, 0.38);
+}
+
+.creator-instagram-link:hover {
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    #fa7e1e,
+    #d62976,
+    #962fbf
+  );
+  border-color: rgba(214, 41, 118, 0.7);
+
+  box-shadow:
+    0 8px 25px rgba(214, 41, 118, 0.22),
+    0 0 18px rgba(150, 47, 191, 0.12);
+}
+
+/* GRADIENT DIVIDER */
+
+.creator-divider {
+  background: linear-gradient(
+    to right,
+    rgba(250, 126, 30, 0.5),
+    rgba(214, 41, 118, 0.55),
+    rgba(150, 47, 191, 0.3),
+    rgba(255, 255, 255, 0.035)
+  );
+}
+
+/* STATISTICS */
+
+.creator-stat-value {
+  color: #ffe0f0;
+  text-shadow: 0 0 22px rgba(214, 41, 118, 0.15);
+}
+
+.creator-stat-label {
+  color: #b6a1ad;
+}
+
+/* CARD BOTTOM */
+
+.creator-card-bottom {
+  border-top-color: rgba(214, 41, 118, 0.2);
+  color: #ad9ba5;
+}
+
+.creator-status {
+  color: #e6a2c6;
+}
+
+.creator-status > span {
+  background: #e45a9b;
+
+  box-shadow:
+    0 0 10px rgba(228, 90, 155, 0.55);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .creator-card {
+    border-color: rgba(214, 41, 118, 0.28);
+  }
+
+  .creator-card-glow {
+    background: radial-gradient(
+      ellipse,
+      rgba(214, 41, 118, 0.22),
+      rgba(150, 47, 191, 0.09),
+      transparent 72%
+    );
+  }
+}
+
+/* =========================================
+   INSTAGRAM PROFILE IMAGE — FULL ADJUST
+========================================= */
+
+.creator-avatar {
+  overflow: hidden;
+  padding: 3px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.creator-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  overflow: hidden;
+}
+
+/* MOBILE IMAGE */
+
+@media (max-width: 600px) {
+  .creator-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}

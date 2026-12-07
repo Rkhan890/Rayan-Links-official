@@ -1,0 +1,304 @@
+
+/* =========================================
+   RAYAN KHAN — COLLABORATION
+   PREMIUM BLACK × GOLD
+========================================= */
+
+.collaboration {
+  position: relative;
+  width: 100%;
+  padding: 30px 52px 45px;
+  overflow: hidden;
+}
+
+.collaboration-inner {
+  position: relative;
+  padding: 55px 55px 25px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 85% 20%,
+      rgba(213, 166, 71, 0.13),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #151515, #0b0b0b);
+  border: 1px solid rgba(213, 166, 71, 0.2);
+  border-radius: 22px;
+}
+
+.collaboration-inner::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -160px;
+  top: -190px;
+  border: 1px solid rgba(213, 166, 71, 0.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(213, 166, 71, 0.025),
+    0 0 0 70px rgba(213, 166, 71, 0.02);
+  pointer-events: none;
+}
+
+.collaboration-content {
+  position: relative;
+  z-index: 1;
+  max-width: 750px;
+}
+
+.collaboration-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 75px;
+}
+
+.collaboration-label {
+  color: #d5a647;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.collaboration-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #aaa;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.availability-dot {
+  width: 7px;
+  height: 7px;
+  background: #77c88a;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(119, 200, 138, 0.7);
+  animation: collaborationPulse 2s infinite;
+}
+
+@keyframes collaborationPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(119, 200, 138, 0.7);
+  }
+
+  50% {
+    opacity: 0.5;
+    box-shadow: 0 0 3px rgba(119, 200, 138, 0.3);
+  }
+}
+
+.collaboration-eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.collaboration-content h2 {
+  color: #fff;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -3px;
+}
+
+.collaboration-content h2 > span {
+  color: #d5a647;
+}
+
+.collaboration-content h2 .collaboration-highlight {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1px #d5a647;
+}
+
+.collaboration-description {
+  max-width: 440px;
+  margin-top: 24px;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.collaboration-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 32px;
+  padding: 16px 23px;
+  color: #111;
+  background: linear-gradient(135deg, #e7c16e, #c79639);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.collaboration-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(213, 166, 71, 0.22);
+}
+
+.collaboration-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 85px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.collaboration-bottom span {
+  color: #777;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .collaboration {
+    padding: 25px 30px 40px;
+  }
+
+  .collaboration-inner {
+    padding: 45px 35px 25px;
+  }
+
+  .collaboration-top {
+    margin-bottom: 60px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .collaboration {
+    padding: 20px 17px 30px;
+  }
+
+  .collaboration-inner {
+    padding: 30px 20px 20px;
+    border-radius: 16px;
+  }
+
+  .collaboration-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 55px;
+  }
+
+  .collaboration-content h2 {
+    font-size: clamp(37px, 10vw, 52px);
+    letter-spacing: -2px;
+  }
+
+  .collaboration-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .collaboration-description {
+    font-size: 12px;
+  }
+
+  .collaboration-button {
+    width: 100%;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .collaboration-bottom {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 60px;
+  }
+
+  .collaboration-bottom span {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .availability-dot {
+    animation: none;
+  }
+
+  .collaboration-button {
+    transition: none;
+  }
+}
+
+/* =========================================
+   CONTACT ACTIONS
+========================================= */
+
+.collaboration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+  margin-top: 32px;
+}
+
+.collaboration-actions .collaboration-button {
+  margin-top: 0;
+}
+
+.whatsapp-button {
+  color: #fff;
+  background: #168b50;
+}
+
+.whatsapp-button:hover {
+  background: #117a45;
+  box-shadow: 0 12px 30px rgba(22, 139, 80, 0.25);
+}
+
+.collaboration-email {
+  display: inline-block;
+  margin-top: 22px;
+  color: #999;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.collaboration-email:hover {
+  color: #d5a647;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .collaboration-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .collaboration-actions .collaboration-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .collaboration-email {
+    font-size: 11px;
+  }
+}

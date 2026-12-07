@@ -1,0 +1,26 @@
+
+/* =====================================
+   RAYAN KHAN — APP STYLES
+===================================== */
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  background: #090909;
+}
+
+section {
+  position: relative;
+  width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+  .app {
+    overflow-x: clip;
+  }
+}

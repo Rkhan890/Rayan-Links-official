@@ -1,0 +1,792 @@
+/* =========================================
+   RAYAN KHAN — PERSONAL BRAND
+   BLACK × GOLD
+   TRUE MOBILE-FIRST
+   Base styles = phones.
+   min-width queries scale up: 600px (tablet) and 769px (desktop).
+========================================= */
+
+.hero {
+  /* Sirf ye 3 variables breakpoints par badalte hain */
+  --pad-x: 10px;
+  --pad-top: 12px;
+  --pad-bottom: 25px;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  /* max() = notch / home-bar wale phones me bhi content cut nahi hoga */
+  padding:
+    max(var(--pad-top), env(safe-area-inset-top))
+    max(var(--pad-x), env(safe-area-inset-right))
+    max(var(--pad-bottom), env(safe-area-inset-bottom))
+    max(var(--pad-x), env(safe-area-inset-left));
+  overflow: hidden;
+  background: #090909;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero *,
+.hero *::before,
+.hero *::after {
+  box-sizing: border-box;
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(90px); /* phone par halka blur = smooth scroll */
+  pointer-events: none;
+}
+
+.hero::before {
+  top: 100px;
+  left: -180px;
+  background: rgba(255, 196, 0, 0.07);
+}
+
+.hero::after {
+  right: -180px;
+  bottom: 100px;
+  background: rgba(255, 110, 0, 0.045);
+}
+
+.hero-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   MAIN PROFILE CARD
+========================================= */
+
+.hero-card {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #11100e;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 19px;
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.48);
+}
+
+/* =========================================
+   TOP FLOATING BAR
+========================================= */
+
+.hero-topbar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hero-profile-link,
+.hero-work-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px; /* thumb-friendly tap area */
+  padding: 0 12px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.hero-profile-link {
+  flex: 0 1 auto;
+  min-width: 0; /* shrink hone dega, overflow nahi */
+  color: #fff;
+  background: rgba(10, 10, 10, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.hero-profile-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-work-button {
+  flex-shrink: 0;
+  color: #111;
+  background: #ffc400;
+  border: 1px solid #ffc400;
+}
+
+/* Arrows chhoti screen (<360px) par hide, jagah bachane ke liye */
+.hero-profile-link svg,
+.hero-work-button svg {
+  display: none;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.hero-profile-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ffc400;
+  box-shadow: 0 0 12px #ffc400;
+}
+
+.hero-profile-link:active {
+  color: #ffc400;
+  border-color: #ffc400;
+}
+
+.hero-work-button:active {
+  transform: scale(0.97);
+}
+
+.hero-profile-link:focus-visible,
+.hero-work-button:focus-visible {
+  outline: 2px solid #ffc400;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   PROFILE IMAGE
+========================================= */
+
+.hero-portrait {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 112vw, 470px);
+  overflow: hidden;
+  background: #e6b900;
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 21%;
+  transition: transform 1s ease;
+}
+
+.hero-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.22) 0%,
+    transparent 40%,
+    rgba(17, 16, 14, 0.08) 65%,
+    rgba(17, 16, 14, 0.68) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-photo-label {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-align: right;
+  text-shadow: 0 2px 12px #000;
+}
+
+.hero-photo-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ffc400;
+  box-shadow: 0 0 12px #ffc400;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 26px 18px 30px;
+  background: #11100e;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 13px;
+  color: #ffc400;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.hero-eyebrow svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.hero-content h1 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-display, Arial, sans-serif);
+  font-size: clamp(38px, 11vw, 57px);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.hero-content h1 span {
+  color: #ffc400;
+}
+
+.hero-description {
+  max-width: 590px;
+  margin: 14px 0 0;
+  color: #b9b7b2;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.section-heading-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.hero-about {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-about p {
+  max-width: 650px;
+  margin: 0;
+  color: #aaa7a0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   SOCIAL PLATFORMS
+========================================= */
+
+.hero-social-section {
+  margin-top: 30px;
+}
+
+.hero-social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hero-social-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 9px 10px;
+  color: #fff;
+  text-decoration: none;
+  background: #1a1917;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 10px;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero-social-card:active {
+  background: #22201c;
+  border-color: rgba(255, 196, 0, 0.35);
+}
+
+.hero-social-card:focus-visible {
+  outline: 2px solid #ffc400;
+  outline-offset: 3px;
+}
+
+/* BRAND ICON BOX */
+
+.social-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  font-size: 16px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.social-icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* SOCIAL NAME */
+
+.social-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.social-info strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ARROW: chhoti screen par hide taaki naam poora dikhe */
+
+.social-arrow {
+  display: none;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: #858078;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* =========================================
+   BRAND COLOUR BACKGROUNDS
+========================================= */
+
+.hero-social-card.instagram .social-icon {
+  color: #e1306c;
+  background: rgba(225, 48, 108, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(225, 48, 108, 0.18);
+}
+
+.hero-social-card.twitter .social-icon,
+.hero-social-card.github .social-icon {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.hero-social-card.linkedin .social-icon {
+  color: #0a66c2;
+  background: rgba(10, 102, 194, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(10, 102, 194, 0.2);
+}
+
+.hero-social-card.whatsapp .social-icon {
+  color: #25d366;
+  background: rgba(37, 211, 102, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(37, 211, 102, 0.2);
+}
+
+.hero-social-card.email .social-icon {
+  color: #d5a647;
+  background: rgba(213, 166, 71, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(213, 166, 71, 0.2);
+}
+
+/* =========================================
+   COLLABORATION STATUS
+========================================= */
+
+.hero-collaboration {
+  position: relative;
+  margin-top: 30px;
+  padding: 20px 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255, 196, 0, 0.13),
+      transparent 48%
+    ),
+    #191815;
+  border: 1px solid rgba(255, 196, 0, 0.17);
+  border-radius: 14px;
+}
+
+.collaboration-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #c8c2b6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.availability-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #42dc87;
+  box-shadow: 0 0 10px rgba(66, 220, 135, 0.65);
+  animation: availabilityPulse 2s infinite;
+}
+
+@keyframes availabilityPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(66, 220, 135, 0.45);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(66, 220, 135, 0);
+  }
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.hero-bottom-line {
+  display: flex;
+  flex-wrap: wrap; /* bahut chhoti screen par 2 line me aa jayega */
+  align-items: center;
+  justify-content: center;
+  gap: 6px 15px;
+  padding: 16px 14px;
+  color: #77736d;
+  background: #0e0d0c;
+  border-top: 1px solid rgba(255, 255, 255, 0.075);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-align: center;
+}
+
+/* =========================================
+   SMALL PHONES: 360px and up
+========================================= */
+
+@media (min-width: 360px) {
+  .hero-profile-link svg,
+  .hero-work-button svg {
+    display: block;
+  }
+}
+
+/* =========================================
+   LARGE PHONES: 420px and up
+========================================= */
+
+@media (min-width: 420px) {
+  .social-arrow {
+    display: block;
+  }
+
+  .hero-content {
+    padding: 28px 22px 32px;
+  }
+}
+
+/* =========================================
+   TABLET: 600px and up
+========================================= */
+
+@media (min-width: 600px) {
+  .hero {
+    --pad-x: 16px;
+    --pad-top: 24px;
+    --pad-bottom: 40px;
+  }
+
+  .hero::before,
+  .hero::after {
+    width: 380px;
+    height: 380px;
+    filter: blur(120px);
+  }
+
+  .hero::before {
+    left: -220px;
+  }
+
+  .hero::after {
+    right: -220px;
+  }
+
+  .hero-card {
+    border-radius: 28px;
+  }
+
+  /* TOP BAR */
+
+  .hero-topbar {
+    top: 22px;
+    left: 24px;
+    right: 24px;
+    gap: 12px;
+  }
+
+  .hero-profile-link,
+  .hero-work-button {
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 16px;
+    letter-spacing: 1px;
+  }
+
+  .hero-profile-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  /* PORTRAIT */
+
+  .hero-portrait {
+    height: clamp(460px, 58vw, 590px);
+  }
+
+  .hero-image-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.24) 0%,
+      transparent 32%,
+      rgba(17, 16, 14, 0.08) 55%,
+      rgba(17, 16, 14, 0.65) 100%
+    );
+  }
+
+  .hero-photo-label {
+    left: 30px;
+    right: 30px;
+    bottom: 24px;
+    gap: 9px;
+    letter-spacing: 1.8px;
+  }
+
+  .hero-photo-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  /* CONTENT */
+
+  .hero-content {
+    padding: 36px 32px 42px;
+  }
+
+  .hero-eyebrow {
+    gap: 9px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+  }
+
+  .hero-eyebrow svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(48px, 7vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.048em;
+  }
+
+  .hero-description {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .section-heading {
+    gap: 15px;
+    margin-bottom: 17px;
+    letter-spacing: 2px;
+  }
+
+  .hero-about {
+    margin-top: 34px;
+    padding-top: 25px;
+  }
+
+  .hero-about p {
+    line-height: 1.9;
+  }
+
+  /* SOCIAL */
+
+  .hero-social-section {
+    margin-top: 38px;
+  }
+
+  .hero-social-grid {
+    gap: 10px;
+  }
+
+  .hero-social-card {
+    gap: 11px;
+    min-height: 58px;
+    padding: 10px 12px;
+    border-radius: 11px;
+  }
+
+  .social-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .social-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* COLLABORATION */
+
+  .hero-collaboration {
+    margin-top: 38px;
+    padding: 25px;
+    border-radius: 16px;
+  }
+
+  .collaboration-label {
+    letter-spacing: 1.4px;
+  }
+
+  /* FOOTER */
+
+  .hero-bottom-line {
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 32px;
+    letter-spacing: 1.1px;
+  }
+}
+
+/* =========================================
+   DESKTOP: 769px and up
+========================================= */
+
+@media (min-width: 769px) {
+  .hero {
+    --pad-x: 20px;
+    --pad-top: 35px;
+    --pad-bottom: 55px;
+  }
+
+  .hero-content {
+    padding: 38px 52px 45px;
+  }
+
+  .hero-bottom-line {
+    padding: 21px 52px;
+  }
+}
+
+/* =========================================
+   HOVER: sirf mouse wale devices par
+   (touch phone par hover "chipak" jata hai)
+========================================= */
+
+@media (hover: hover) {
+  .hero-card:hover .hero-image {
+    transform: scale(1.025);
+  }
+
+  .hero-profile-link:hover {
+    color: #ffc400;
+    border-color: #ffc400;
+  }
+
+  .hero-work-button:hover {
+    color: #ffc400;
+    background: #171613;
+    transform: translateY(-2px);
+  }
+
+  .hero-social-card:hover {
+    background: #22201c;
+    border-color: rgba(255, 196, 0, 0.35);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  }
+
+  .hero-social-card:hover .social-icon {
+    transform: scale(1.07);
+  }
+
+  .hero-social-card:hover .social-arrow {
+    color: #ffc400;
+    transform: translate(3px, -3px);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .hero *::before,
+  .hero *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

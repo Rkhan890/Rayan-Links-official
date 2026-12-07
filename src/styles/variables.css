@@ -1,0 +1,100 @@
+
+:root {
+  /* ==============================
+     RYAN KHAN — BRAND COLORS
+  ============================== */
+
+  --color-black: #0B0B0D;
+  --color-dark: #101012;
+  --color-charcoal: #18181B;
+  --color-card: #1D1D20;
+
+  --color-gold: #FFC629;
+  --color-gold-light: #FFD96A;
+  --color-orange: #F07832;
+
+  --color-white: #F7F5F0;
+  --color-gray: #A5A5AA;
+  --color-muted: #68686E;
+
+  /* ==============================
+     GRADIENTS
+  ============================== */
+
+  --gradient-gold: linear-gradient(
+    135deg,
+    #FFD96A 0%,
+    #FFC629 50%,
+    #F07832 100%
+  );
+
+  --gradient-dark: linear-gradient(
+    180deg,
+    #101012 0%,
+    #0B0B0D 100%
+  );
+
+  --gradient-glow: radial-gradient(
+    circle,
+    rgba(255, 198, 41, 0.12),
+    transparent 70%
+  );
+
+  /* ==============================
+     TYPOGRAPHY
+  ============================== */
+
+  --font-primary: "Inter", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  /* ==============================
+     FONT SIZES
+  ============================== */
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.75rem;
+  --text-5xl: 3.5rem;
+
+  /* ==============================
+     SPACING
+  ============================== */
+
+  --section-padding: 110px;
+  --container-width: 1320px;
+
+  /* ==============================
+     BORDERS & SHADOWS
+  ============================== */
+
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.09);
+
+  --border-gold: 1px solid rgba(255, 198, 41, 0.35);
+
+  --shadow-gold: 0 0 35px rgba(255, 198, 41, 0.12);
+
+  --shadow-dark: 0 15px 50px rgba(0, 0, 0, 0.35);
+
+  /* ==============================
+     BORDER RADIUS
+  ============================== */
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-full: 999px;
+
+  /* ==============================
+     TRANSITIONS
+  ============================== */
+
+  --transition-fast: 0.25s ease;
+  --transition-normal: 0.4s ease;
+  --transition-smooth: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}

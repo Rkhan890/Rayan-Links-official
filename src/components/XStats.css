@@ -1,0 +1,615 @@
+
+/* =========================================
+   RAYAN KHAN — X CREATOR STATS
+   PREMIUM BLACK × WHITE
+   MOBILE FIRST
+========================================= */
+
+.x-section {
+  position: relative;
+  width: 100%;
+  padding: 10px 0 65px;
+  overflow: hidden;
+  background: #090909;
+  isolation: isolate;
+}
+
+.x-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 40px;
+}
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.x-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 35px;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #151515 0%,
+      #101010 55%,
+      #141719 100%
+    );
+
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 20px;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+/* SUBTLE BLUE GLOW */
+
+.x-card-glow {
+  position: absolute;
+  z-index: -1;
+  top: -160px;
+  right: -100px;
+
+  width: 350px;
+  height: 280px;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(29,155,240,.12),
+    rgba(29,155,240,.035) 48%,
+    transparent 72%
+  );
+
+  filter: blur(25px);
+  pointer-events: none;
+}
+
+/* =========================================
+   PROFILE HEADER
+========================================= */
+
+.x-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.x-profile {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  min-width: 0;
+}
+
+/* AVATAR */
+
+.x-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 78px;
+  height: 78px;
+  flex: 0 0 78px;
+
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.25);
+
+  background: linear-gradient(
+    145deg,
+    #252525,
+    #101010
+  );
+
+  box-shadow: 0 0 22px rgba(29,155,240,.09);
+}
+
+.x-avatar span {
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+/* IDENTITY */
+
+.x-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.x-name {
+  color: #f5f5f5;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.x-handle {
+  color: #9d9d9d;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.x-role {
+  margin-top: 3px;
+  color: #858585;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+/* X PROFILE LINK */
+
+.x-profile-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: 47px;
+  height: 47px;
+  flex: 0 0 47px;
+
+  color: #ffffff;
+  background: rgba(255,255,255,.06);
+
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 13px;
+
+  font-size: 21px;
+  text-decoration: none;
+
+  transition:
+    transform .3s ease,
+    background .3s ease,
+    border-color .3s ease;
+}
+
+.x-profile-link:hover {
+  transform: translateY(-3px);
+  background: rgba(29,155,240,.12);
+  border-color: rgba(29,155,240,.45);
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.x-divider {
+  width: 100%;
+  height: 1px;
+  margin: 30px 0;
+
+  background: linear-gradient(
+    to right,
+    rgba(29,155,240,.35),
+    rgba(255,255,255,.13),
+    rgba(255,255,255,.03)
+  );
+}
+
+/* =========================================
+   STATS GRID
+========================================= */
+
+.x-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.x-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.x-stat-value {
+  color: #ffffff;
+  font-family: var(--font-display, Arial, sans-serif);
+  font-size: clamp(27px, 4vw, 39px);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.x-stat-label {
+  color: #999999;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   CARD BOTTOM
+========================================= */
+
+.x-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-top: 32px;
+  padding-top: 19px;
+
+  border-top: 1px solid rgba(255,255,255,.09);
+
+  color: #8e8e8e;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.x-period {
+  color: #a6c8df;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .x-section {
+    padding: 10px 0 55px;
+  }
+
+  .x-container {
+    padding: 0 24px;
+  }
+
+  .x-card {
+    padding: 29px;
+  }
+
+  .x-avatar {
+    width: 70px;
+    height: 70px;
+    flex-basis: 70px;
+  }
+
+  .x-stat-value {
+    font-size: 32px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .x-section {
+    padding: 8px 0 45px;
+  }
+
+  .x-container {
+    padding: 0 20px;
+  }
+
+  .x-card {
+    padding: 22px 19px;
+    border-radius: 17px;
+  }
+
+  .x-card-glow {
+    top: -120px;
+    right: -110px;
+    width: 260px;
+    height: 220px;
+  }
+
+  .x-profile {
+    gap: 13px;
+  }
+
+  .x-avatar {
+    width: 61px;
+    height: 61px;
+    flex-basis: 61px;
+  }
+
+  .x-avatar span {
+    font-size: 21px;
+  }
+
+  .x-name {
+    font-size: 13px;
+    letter-spacing: .7px;
+  }
+
+  .x-handle {
+    font-size: 10px;
+  }
+
+  .x-role {
+    font-size: 7px;
+    letter-spacing: 1.1px;
+  }
+
+  .x-profile-link {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+    gap: 0;
+    font-size: 19px;
+    border-radius: 11px;
+  }
+
+  .x-profile-link svg:last-child {
+    display: none;
+  }
+
+  .x-divider {
+    margin: 23px 0;
+  }
+
+  .x-stats {
+    gap: 9px;
+  }
+
+  .x-stat {
+    gap: 7px;
+  }
+
+  .x-stat-value {
+    font-size: clamp(22px, 6vw, 30px);
+    letter-spacing: -1px;
+  }
+
+  .x-stat-label {
+    font-size: 7px;
+    letter-spacing: .55px;
+  }
+
+  .x-card-bottom {
+    margin-top: 25px;
+    padding-top: 16px;
+    font-size: 7px;
+    letter-spacing: .7px;
+  }
+
+  .x-period {
+    font-size: 7px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 390px) {
+  .x-container {
+    padding: 0 16px;
+  }
+
+  .x-card {
+    padding: 19px 15px;
+  }
+
+  .x-profile {
+    gap: 10px;
+  }
+
+  .x-avatar {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+
+  .x-avatar span {
+    font-size: 18px;
+  }
+
+  .x-name {
+    font-size: 12px;
+  }
+
+  .x-handle {
+    font-size: 9px;
+  }
+
+  .x-role {
+    font-size: 6px;
+    letter-spacing: .8px;
+  }
+
+  .x-profile-link {
+    width: 35px;
+    height: 35px;
+    flex-basis: 35px;
+  }
+
+  .x-stat-value {
+    font-size: 22px;
+  }
+
+  .x-stat-label {
+    font-size: 6px;
+    letter-spacing: .3px;
+  }
+
+  .x-card-bottom {
+    font-size: 6px;
+    letter-spacing: .4px;
+  }
+
+  .x-period {
+    font-size: 6px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .x-profile-link {
+    transition: none;
+  }
+}
+
+/* =========================================
+   X — PREMIUM MATTE BLACK × WHITE
+========================================= */
+
+.x-card {
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(255, 255, 255, 0.065),
+      transparent 48%
+    ),
+    linear-gradient(
+      135deg,
+      #171717 0%,
+      #0d0d0d 55%,
+      #141414 100%
+    );
+
+  border-color: rgba(255, 255, 255, 0.15);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.45),
+    0 0 35px rgba(255, 255, 255, 0.025),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055);
+}
+
+/* SUBTLE WHITE GLOW */
+
+.x-card-glow {
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.035) 48%,
+    transparent 72%
+  );
+
+  filter: blur(32px);
+}
+
+/* AVATAR */
+
+.x-avatar {
+  border-color: rgba(255, 255, 255, 0.28);
+
+  background: linear-gradient(
+    145deg,
+    #292929,
+    #101010
+  );
+
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.035),
+    0 0 22px rgba(255, 255, 255, 0.07);
+}
+
+/* PROFILE DETAILS */
+
+.x-handle {
+  color: #a5a5a5;
+}
+
+.x-role {
+  color: #858585;
+}
+
+/* X PROFILE BUTTON */
+
+.x-profile-link {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.x-profile-link:hover {
+  color: #090909;
+  background: #ffffff;
+  border-color: #ffffff;
+
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.12);
+}
+
+/* DIVIDER */
+
+.x-divider {
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.13),
+    rgba(255, 255, 255, 0.025)
+  );
+}
+
+/* STATS */
+
+.x-stat-value {
+  color: #ffffff;
+  text-shadow: 0 0 22px rgba(255, 255, 255, 0.07);
+}
+
+.x-stat-label {
+  color: #999999;
+}
+
+/* CARD BOTTOM */
+
+.x-card-bottom {
+  border-top-color: rgba(255, 255, 255, 0.12);
+  color: #929292;
+}
+
+.x-period {
+  color: #e2e2e2;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .x-card {
+    border-color: rgba(255, 255, 255, 0.13);
+  }
+
+  .x-card-glow {
+    background: radial-gradient(
+      ellipse,
+      rgba(255, 255, 255, 0.09),
+      transparent 72%
+    );
+  }
+}
+
+
+/* =========================================
+   X PROFILE IMAGE — PERFECT CIRCLE
+========================================= */
+
+.x-avatar {
+  overflow: hidden;
+  padding: 0;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.x-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
+
