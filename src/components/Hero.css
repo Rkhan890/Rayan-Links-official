@@ -1,32 +1,19 @@
-/* =========================================
-   RAYAN KHAN — PERSONAL BRAND
-   BLACK × GOLD
-   TRUE MOBILE-FIRST
-   Base styles = phones.
-   min-width queries scale up: 600px (tablet) and 769px (desktop).
-========================================= */
+/* RAYAN KHAN — MOBILE FIRST */
 
 .hero {
-  /* Sirf ye 3 variables breakpoints par badalte hain */
-  --pad-x: 10px;
-  --pad-top: 12px;
-  --pad-bottom: 25px;
+  --yellow: #ffc900;
+  --bg: #0c0b09;
+  --card: #151412;
+  --muted: #aaa8a2;
 
-  position: relative;
-  isolation: isolate;
   width: 100%;
-  min-height: 100vh;
   min-height: 100svh;
-  /* max() = notch / home-bar wale phones me bhi content cut nahi hoga */
-  padding:
-    max(var(--pad-top), env(safe-area-inset-top))
-    max(var(--pad-x), env(safe-area-inset-right))
-    max(var(--pad-bottom), env(safe-area-inset-bottom))
-    max(var(--pad-x), env(safe-area-inset-left));
+  padding: max(12px, env(safe-area-inset-top)) 12px
+    max(25px, env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: #fff;
   overflow: hidden;
-  background: #090909;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+  isolation: isolate;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -36,63 +23,65 @@
   box-sizing: border-box;
 }
 
-.hero::before,
-.hero::after {
-  position: absolute;
-  content: "";
-  z-index: -1;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  filter: blur(90px); /* phone par halka blur = smooth scroll */
-  pointer-events: none;
-}
-
-.hero::before {
-  top: 100px;
-  left: -180px;
-  background: rgba(255, 196, 0, 0.07);
-}
-
-.hero::after {
-  right: -180px;
-  bottom: 100px;
-  background: rgba(255, 110, 0, 0.045);
-}
-
 .hero-container {
   width: 100%;
-  max-width: 900px;
+  max-width: 850px;
   margin: 0 auto;
 }
 
-/* =========================================
-   MAIN PROFILE CARD
-========================================= */
+/* MAIN CARD */
 
 .hero-card {
   position: relative;
   width: 100%;
   overflow: hidden;
   background: #11100e;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255,255,255,.13);
   border-radius: 19px;
-  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.48);
 }
 
-/* =========================================
-   TOP FLOATING BAR
-========================================= */
+/* PORTRAIT */
+
+.hero-portrait {
+  position: relative;
+  width: 100%;
+  height: clamp(370px, 112vw, 490px);
+  overflow: hidden;
+  background: #bd7b24;
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.hero-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.30) 0%,
+    transparent 35%,
+    rgba(17,16,14,.08) 55%,
+    #11100e 100%
+  );
+  pointer-events: none;
+}
+
+/* TOP BAR */
 
 .hero-topbar {
   position: absolute;
-  top: 12px;
+  top: 13px;
   left: 12px;
   right: 12px;
-  z-index: 5;
+  z-index: 3;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
 }
 
@@ -101,142 +90,57 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 40px; /* thumb-friendly tap area */
+  gap: 8px;
+  min-height: 42px;
   padding: 0 12px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-size: 10px;
+  border-radius: 40px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.5px;
+  text-decoration: none;
   white-space: nowrap;
-  transition: 0.3s ease;
 }
 
 .hero-profile-link {
-  flex: 0 1 auto;
-  min-width: 0; /* shrink hone dega, overflow nahi */
+  min-width: 0;
   color: #fff;
-  background: rgba(10, 10, 10, 0.66);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(25,24,24,.78);
+  border: 1px solid rgba(255,255,255,.3);
+  backdrop-filter: blur(15px);
 }
 
-.hero-profile-text {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.hero-profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  border: 2px solid var(--yellow);
+  border-radius: 50%;
+  color: #111;
+  background: var(--yellow);
+  font-size: 10px;
+  font-weight: 900;
 }
 
 .hero-work-button {
   flex-shrink: 0;
-  color: #111;
-  background: #ffc400;
-  border: 1px solid #ffc400;
+  color: #080808;
+  background: var(--yellow);
+  border: 1px solid var(--yellow);
+  font-size: 11px;
 }
 
-/* Arrows chhoti screen (<360px) par hide, jagah bachane ke liye */
-.hero-profile-link svg,
 .hero-work-button svg {
-  display: none;
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
 }
 
-.hero-profile-dot {
-  width: 6px;
-  height: 6px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #ffc400;
-  box-shadow: 0 0 12px #ffc400;
-}
-
-.hero-profile-link:active {
-  color: #ffc400;
-  border-color: #ffc400;
-}
-
-.hero-work-button:active {
-  transform: scale(0.97);
-}
-
-.hero-profile-link:focus-visible,
-.hero-work-button:focus-visible {
-  outline: 2px solid #ffc400;
-  outline-offset: 3px;
-}
-
-/* =========================================
-   PROFILE IMAGE
-========================================= */
-
-.hero-portrait {
-  position: relative;
-  width: 100%;
-  height: clamp(380px, 112vw, 470px);
-  overflow: hidden;
-  background: #e6b900;
-}
-
-.hero-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 21%;
-  transition: transform 1s ease;
-}
-
-.hero-image-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.22) 0%,
-    transparent 40%,
-    rgba(17, 16, 14, 0.08) 65%,
-    rgba(17, 16, 14, 0.68) 100%
-  );
-  pointer-events: none;
-}
-
-.hero-photo-label {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 17px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 7px;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-align: right;
-  text-shadow: 0 2px 12px #000;
-}
-
-.hero-photo-dot {
-  width: 6px;
-  height: 6px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #ffc400;
-  box-shadow: 0 0 12px #ffc400;
-}
-
-/* =========================================
-   MAIN CONTENT
-========================================= */
+/* HERO CONTENT */
 
 .hero-content {
   position: relative;
   z-index: 2;
-  padding: 26px 18px 30px;
+  padding: 0 17px 23px;
   background: #11100e;
 }
 
@@ -244,549 +148,732 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 13px;
-  color: #ffc400;
+  margin-bottom: 12px;
+  color: var(--yellow);
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 1.5px;
-}
-
-.hero-eyebrow svg {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
 }
 
 .hero-content h1 {
   margin: 0;
-  color: #fff;
+  color: #f8f8f8;
   font-family: var(--font-display, Arial, sans-serif);
-  font-size: clamp(38px, 11vw, 57px);
+  font-size: clamp(40px, 11.2vw, 58px);
   font-weight: 900;
-  line-height: 1.02;
-  letter-spacing: -0.055em;
+  line-height: 1.05;
+  letter-spacing: -2.5px;
 }
 
 .hero-content h1 span {
-  color: #ffc400;
+  font-weight: 400;
+  color: #f8f8f8;
+}
+
+.hero-title-line {
+  width: 62px;
+  height: 6px;
+  margin-top: 19px;
+  border-radius: 10px;
+  background: var(--yellow);
 }
 
 .hero-description {
-  max-width: 590px;
-  margin: 14px 0 0;
-  color: #b9b7b2;
+  max-width: 550px;
+  margin: 14px 0 19px;
+  color: #bdbbb6;
   font-size: 14px;
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
-/* =========================================
-   SECTION HEADING
-========================================= */
+/* STATS */
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 17px 0 20px;
+}
+
+.hero-stat {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.hero-stat strong {
+  color: var(--yellow);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.hero-stat span {
+  color: #d2d0cb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* FEATURED CARDS */
+
+.hero-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.hero-featured-card {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 66px;
+  padding: 8px;
+  color: white;
+  text-decoration: none;
+  background: #211f1c;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 11px;
+}
+
+.featured-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  color: white;
+  background: #33302c;
+  border-radius: 9px;
+  font-size: 18px;
+}
+
+.instagram .featured-icon,
+.instagram .social-icon {
+  color: #fff;
+  background: linear-gradient(135deg,#7938b5,#e1306c,#f9a13b);
+}
+
+.twitter .featured-icon,
+.github .featured-icon {
+  color: #fff;
+  background: #080808;
+}
+
+.featured-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.featured-info strong {
+  overflow: hidden;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.featured-info small {
+  overflow: hidden;
+  color: #aaa7a0;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.featured-arrow {
+  display: none;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--yellow);
+}
+
+/* ABOUT */
+
+.hero-about {
+  margin-top: 35px;
+  padding: 0 4px 30px;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+}
 
 .section-heading {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.6px;
+  margin-bottom: 18px;
+  color: var(--yellow);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
 .section-heading-line {
   flex: 1;
   height: 1px;
-  background: rgba(255, 255, 255, 0.13);
+  background: rgba(255,255,255,.14);
 }
 
-/* =========================================
-   ABOUT SECTION
-========================================= */
+.hero-about h2 {
+  margin: 0;
+  color: #f5f5f5;
+  font-size: clamp(20px, 5.5vw, 29px);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -.7px;
+}
 
-.hero-about {
-  margin-top: 26px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+.hero-about h2 span {
+  font-weight: 400;
+}
+
+.hero-about h2 strong {
+  color: var(--yellow);
+  font-weight: 900;
 }
 
 .hero-about p {
-  max-width: 650px;
-  margin: 0;
-  color: #aaa7a0;
-  font-size: 14px;
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 13px;
   line-height: 1.8;
 }
 
-/* =========================================
-   SOCIAL PLATFORMS
-========================================= */
+/* SOCIAL SECTION */
 
 .hero-social-section {
-  margin-top: 30px;
+  margin-top: 40px;
 }
+
+.social-section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 4px 20px;
+}
+
+.social-section-title h2 {
+  margin: 0;
+  color: #f5f5f5;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -.8px;
+}
+
+.social-section-title > span {
+  color: #aaa7a0;
+  font-size: 11px;
+}
+
+.social-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0 4px 24px;
+}
+
+.social-avatar {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  margin-right: -5px;
+  border: 3px solid #11100e;
+  border-radius: 14px;
+  color: white;
+  background: #292723;
+  font-size: 19px;
+  text-decoration: none;
+}
+
+.social-avatar.instagram {
+  background: linear-gradient(135deg,#8134af,#e1306c,#feda75);
+}
+
+.social-avatar.twitter,
+.social-avatar.github {
+  background: #050505;
+}
+
+.social-avatar.linkedin {
+  background: #0a66c2;
+}
+
+.social-avatar.whatsapp {
+  background: #25d366;
+}
+
+.social-avatar.email {
+  background: #9b7130;
+}
+
+/* CATEGORY */
+
+.social-category-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 4px 14px;
+  color: var(--yellow);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.social-category-heading i {
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,.17);
+}
+
+/* SOCIAL GRID */
 
 .hero-social-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 8px;
 }
 
 .hero-social-card {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
-  min-height: 52px;
-  padding: 9px 10px;
+  min-height: 73px;
+  padding: 10px;
   color: #fff;
   text-decoration: none;
-  background: #1a1917;
-  border: 1px solid rgba(255, 255, 255, 0.075);
-  border-radius: 10px;
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
+  background: #1b1917;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 11px;
+  transition: .25s ease;
 }
-
-.hero-social-card:active {
-  background: #22201c;
-  border-color: rgba(255, 196, 0, 0.35);
-}
-
-.hero-social-card:focus-visible {
-  outline: 2px solid #ffc400;
-  outline-offset: 3px;
-}
-
-/* BRAND ICON BOX */
 
 .social-icon {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 37px;
+  height: 37px;
   flex-shrink: 0;
-  border-radius: 9px;
-  font-size: 16px;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  border-radius: 10px;
+  background: #292622;
+  font-size: 18px;
 }
-
-.social-icon svg {
-  display: block;
-  width: 16px;
-  height: 16px;
-}
-
-/* SOCIAL NAME */
 
 .social-info {
   display: flex;
+  flex-direction: column;
   flex: 1;
   min-width: 0;
+  gap: 4px;
 }
 
 .social-info strong {
-  min-width: 0;
   overflow: hidden;
-  color: #fff;
+  color: #f6f6f6;
   font-size: 12px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* ARROW: chhoti screen par hide taaki naam poora dikhe */
-
-.social-arrow {
-  display: none;
-  width: 13px;
-  height: 13px;
-  flex-shrink: 0;
-  color: #858078;
-  transition:
-    color 0.3s ease,
-    transform 0.3s ease;
+.social-info small {
+  overflow: hidden;
+  color: #aaa7a0;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* =========================================
-   BRAND COLOUR BACKGROUNDS
-========================================= */
+.social-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #858078;
+}
 
 .hero-social-card.instagram .social-icon {
-  color: #e1306c;
-  background: rgba(225, 48, 108, 0.14);
-  box-shadow: inset 0 0 0 1px rgba(225, 48, 108, 0.18);
+  color: white;
+  background: linear-gradient(135deg,#8134af,#e1306c,#feda75);
 }
 
 .hero-social-card.twitter .social-icon,
 .hero-social-card.github .social-icon {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.11);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  color: white;
+  background: #050505;
 }
 
 .hero-social-card.linkedin .social-icon {
-  color: #0a66c2;
-  background: rgba(10, 102, 194, 0.15);
-  box-shadow: inset 0 0 0 1px rgba(10, 102, 194, 0.2);
+  color: white;
+  background: #0a66c2;
 }
 
 .hero-social-card.whatsapp .social-icon {
-  color: #25d366;
-  background: rgba(37, 211, 102, 0.14);
-  box-shadow: inset 0 0 0 1px rgba(37, 211, 102, 0.2);
+  color: white;
+  background: #25a85a;
 }
 
 .hero-social-card.email .social-icon {
-  color: #d5a647;
-  background: rgba(213, 166, 71, 0.14);
-  box-shadow: inset 0 0 0 1px rgba(213, 166, 71, 0.2);
+  color: white;
+  background: #9b7130;
 }
 
-/* =========================================
-   COLLABORATION STATUS
-========================================= */
+/* COLLABORATION */
 
 .hero-collaboration {
-  position: relative;
-  margin-top: 30px;
-  padding: 20px 18px;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+  margin-top: 35px;
+  padding: 20px 17px;
   background:
-    radial-gradient(
-      circle at 100% 0%,
-      rgba(255, 196, 0, 0.13),
-      transparent 48%
-    ),
+    radial-gradient(circle at 100% 0%,rgba(255,201,0,.12),transparent 55%),
     #191815;
-  border: 1px solid rgba(255, 196, 0, 0.17);
+  border: 1px solid rgba(255,201,0,.18);
   border-radius: 14px;
 }
 
 .collaboration-label {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 9px;
-  color: #c8c2b6;
+  gap: 8px;
+  color: #c9c5bc;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
 }
 
 .availability-dot {
   width: 7px;
   height: 7px;
-  flex-shrink: 0;
   border-radius: 50%;
   background: #42dc87;
-  box-shadow: 0 0 10px rgba(66, 220, 135, 0.65);
-  animation: availabilityPulse 2s infinite;
+  box-shadow: 0 0 10px #42dc87;
 }
 
-@keyframes availabilityPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(66, 220, 135, 0.45);
-  }
-
-  50% {
-    box-shadow: 0 0 0 6px rgba(66, 220, 135, 0);
-  }
+.hero-collaboration h2 {
+  margin: 12px 0 0;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 800;
 }
 
-/* =========================================
-   FOOTER
-========================================= */
+.collaboration-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 0 17px;
+  color: #080808;
+  background: var(--yellow);
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.collaboration-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* FOOTER */
 
 .hero-bottom-line {
   display: flex;
-  flex-wrap: wrap; /* bahut chhoti screen par 2 line me aa jayega */
-  align-items: center;
-  justify-content: center;
-  gap: 6px 15px;
-  padding: 16px 14px;
-  color: #77736d;
-  background: #0e0d0c;
-  border-top: 1px solid rgba(255, 255, 255, 0.075);
-  font-size: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 20px 5px;
+  color: #858078;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: 0.8px;
-  text-align: center;
+  letter-spacing: 1px;
 }
 
-/* =========================================
-   SMALL PHONES: 360px and up
-========================================= */
+/* SMALL PHONES */
 
-@media (min-width: 360px) {
-  .hero-profile-link svg,
-  .hero-work-button svg {
-    display: block;
+@media (max-width: 359px) {
+  .hero {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .hero-topbar {
+    left: 8px;
+    right: 8px;
+  }
+
+  .hero-profile-link,
+  .hero-work-button {
+    padding: 0 9px;
+    font-size: 9px;
+  }
+
+  .hero-featured-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .featured-icon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .featured-info strong {
+    font-size: 9px;
+  }
+
+  .hero-social-card {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .social-icon {
+    width: 30px;
+    height: 30px;
   }
 }
 
-/* =========================================
-   LARGE PHONES: 420px and up
-========================================= */
+/* LARGE PHONES */
 
 @media (min-width: 420px) {
-  .social-arrow {
-    display: block;
+  .hero {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .hero-content {
-    padding: 28px 22px 32px;
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .hero-featured-card {
+    gap: 9px;
+    padding: 9px;
+  }
+
+  .featured-info strong {
+    font-size: 12px;
+  }
+
+  .featured-info small {
+    font-size: 10px;
+  }
+
+  .hero-social-card {
+    padding: 12px;
+    min-height: 78px;
+  }
+
+  .social-info strong {
+    font-size: 13px;
+  }
+
+  .social-info small {
+    font-size: 11px;
   }
 }
 
-/* =========================================
-   TABLET: 600px and up
-========================================= */
+/* TABLET */
 
 @media (min-width: 600px) {
   .hero {
-    --pad-x: 16px;
-    --pad-top: 24px;
-    --pad-bottom: 40px;
-  }
-
-  .hero::before,
-  .hero::after {
-    width: 380px;
-    height: 380px;
-    filter: blur(120px);
-  }
-
-  .hero::before {
-    left: -220px;
-  }
-
-  .hero::after {
-    right: -220px;
+    padding: 25px 20px 45px;
   }
 
   .hero-card {
-    border-radius: 28px;
+    border-radius: 25px;
   }
 
-  /* TOP BAR */
+  .hero-portrait {
+    height: clamp(480px,65vw,620px);
+  }
 
   .hero-topbar {
     top: 22px;
     left: 24px;
     right: 24px;
-    gap: 12px;
   }
 
   .hero-profile-link,
   .hero-work-button {
-    gap: 9px;
-    min-height: 42px;
-    padding: 0 16px;
-    letter-spacing: 1px;
+    min-height: 48px;
+    padding: 0 17px;
+    font-size: 13px;
   }
 
-  .hero-profile-dot {
-    width: 7px;
-    height: 7px;
-  }
-
-  /* PORTRAIT */
-
-  .hero-portrait {
-    height: clamp(460px, 58vw, 590px);
-  }
-
-  .hero-image-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.24) 0%,
-      transparent 32%,
-      rgba(17, 16, 14, 0.08) 55%,
-      rgba(17, 16, 14, 0.65) 100%
-    );
-  }
-
-  .hero-photo-label {
-    left: 30px;
-    right: 30px;
-    bottom: 24px;
-    gap: 9px;
-    letter-spacing: 1.8px;
-  }
-
-  .hero-photo-dot {
-    width: 7px;
-    height: 7px;
-  }
-
-  /* CONTENT */
-
-  .hero-content {
-    padding: 36px 32px 42px;
-  }
-
-  .hero-eyebrow {
-    gap: 9px;
-    margin-bottom: 15px;
-    letter-spacing: 2px;
-  }
-
-  .hero-eyebrow svg {
-    width: 15px;
-    height: 15px;
-  }
-
-  .hero-content h1 {
-    font-size: clamp(48px, 7vw, 76px);
-    line-height: 0.98;
-    letter-spacing: -0.048em;
-  }
-
-  .hero-description {
-    margin-top: 18px;
-    font-size: 15px;
-    line-height: 1.8;
-  }
-
-  .section-heading {
-    gap: 15px;
-    margin-bottom: 17px;
-    letter-spacing: 2px;
-  }
-
-  .hero-about {
-    margin-top: 34px;
-    padding-top: 25px;
-  }
-
-  .hero-about p {
-    line-height: 1.9;
-  }
-
-  /* SOCIAL */
-
-  .hero-social-section {
-    margin-top: 38px;
-  }
-
-  .hero-social-grid {
-    gap: 10px;
-  }
-
-  .hero-social-card {
-    gap: 11px;
-    min-height: 58px;
-    padding: 10px 12px;
-    border-radius: 11px;
-  }
-
-  .social-icon {
+  .hero-profile-avatar {
     width: 34px;
     height: 34px;
   }
 
-  .social-icon svg {
-    width: 17px;
-    height: 17px;
+  .hero-content {
+    padding: 0 32px 32px;
   }
 
-  /* COLLABORATION */
+  .hero-content h1 {
+    font-size: clamp(65px,9vw,85px);
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .hero-stat strong {
+    font-size: 16px;
+  }
+
+  .hero-stat span {
+    font-size: 14px;
+  }
+
+  .hero-featured-grid {
+    gap: 12px;
+  }
+
+  .hero-featured-card {
+    min-height: 80px;
+    padding: 12px;
+  }
+
+  .featured-icon {
+    width: 43px;
+    height: 43px;
+    font-size: 21px;
+  }
+
+  .featured-info strong {
+    font-size: 14px;
+  }
+
+  .featured-info small {
+    font-size: 12px;
+  }
+
+  .hero-about {
+    margin-top: 45px;
+    padding-bottom: 35px;
+  }
+
+  .hero-about h2 {
+    font-size: 32px;
+  }
+
+  .hero-about p {
+    font-size: 15px;
+  }
+
+  .hero-social-section {
+    margin-top: 48px;
+  }
+
+  .hero-social-grid {
+    gap: 12px;
+  }
+
+  .hero-social-card {
+    min-height: 85px;
+    padding: 14px;
+  }
+
+  .social-icon {
+    width: 43px;
+    height: 43px;
+  }
+
+  .social-info strong {
+    font-size: 15px;
+  }
+
+  .social-info small {
+    font-size: 12px;
+  }
 
   .hero-collaboration {
-    margin-top: 38px;
-    padding: 25px;
-    border-radius: 16px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 27px;
   }
 
-  .collaboration-label {
-    letter-spacing: 1.4px;
+  .hero-collaboration h2 {
+    font-size: 25px;
   }
-
-  /* FOOTER */
 
   .hero-bottom-line {
-    justify-content: space-between;
-    gap: 15px;
-    padding: 20px 32px;
-    letter-spacing: 1.1px;
+    padding: 24px 5px;
+    font-size: 11px;
   }
 }
 
-/* =========================================
-   DESKTOP: 769px and up
-========================================= */
+/* DESKTOP */
 
 @media (min-width: 769px) {
   .hero {
-    --pad-x: 20px;
-    --pad-top: 35px;
-    --pad-bottom: 55px;
+    padding: 35px 24px 55px;
+  }
+
+  .hero-container {
+    max-width: 900px;
+  }
+
+  .hero-portrait {
+    height: 580px;
   }
 
   .hero-content {
-    padding: 38px 52px 45px;
+    padding: 0 38px 38px;
   }
 
-  .hero-bottom-line {
-    padding: 21px 52px;
-  }
-}
-
-/* =========================================
-   HOVER: sirf mouse wale devices par
-   (touch phone par hover "chipak" jata hai)
-========================================= */
-
-@media (hover: hover) {
-  .hero-card:hover .hero-image {
-    transform: scale(1.025);
+  .hero-content h1 {
+    font-size: 82px;
   }
 
-  .hero-profile-link:hover {
-    color: #ffc400;
-    border-color: #ffc400;
+  .hero-description {
+    font-size: 17px;
   }
 
-  .hero-work-button:hover {
-    color: #ffc400;
-    background: #171613;
-    transform: translateY(-2px);
+  .hero-featured-card {
+    min-height: 82px;
+  }
+
+  .featured-arrow {
+    display: block;
   }
 
   .hero-social-card:hover {
-    background: #22201c;
-    border-color: rgba(255, 196, 0, 0.35);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-  }
-
-  .hero-social-card:hover .social-icon {
-    transform: scale(1.07);
+    transform: translateY(-3px);
+    background: #24211d;
+    border-color: rgba(255,201,0,.4);
   }
 
   .hero-social-card:hover .social-arrow {
-    color: #ffc400;
-    transform: translate(3px, -3px);
+    color: var(--yellow);
+  }
+
+  .collaboration-button:hover {
+    color: var(--yellow);
+    background: #191815;
+    outline: 1px solid var(--yellow);
   }
 }
 
-/* =========================================
-   ACCESSIBILITY
-========================================= */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   .hero *,
   .hero *::before,
   .hero *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }

@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
@@ -16,6 +15,7 @@ export default function Collaboration() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8 }}
         >
+
           <div className="collaboration-top">
             <span className="collaboration-label">
               03 / LET'S CONNECT
@@ -31,7 +31,7 @@ export default function Collaboration() {
             HAVE A PROJECT IN MIND?
           </span>
 
-          <h2>
+          <h2 className="collaboration-title">
             LET'S CREATE
             <span> SOMETHING</span>
             <br />
@@ -53,18 +53,18 @@ export default function Collaboration() {
               className="collaboration-button email-button"
             >
               <Mail size={18} />
-              EMAIL ME
+              <span>EMAIL ME</span>
               <ArrowUpRight size={19} />
             </a>
 
             <a
               href="https://wa.me/917007429083"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="collaboration-button whatsapp-button"
             >
               <FaWhatsapp size={21} />
-              CHAT ON WHATSAPP
+              <span>CHAT ON WHATSAPP</span>
               <ArrowUpRight size={19} />
             </a>
 
@@ -76,6 +76,7 @@ export default function Collaboration() {
           >
             rayanofficial123@gmail.com
           </a>
+
         </motion.div>
 
         <div className="collaboration-bottom">
